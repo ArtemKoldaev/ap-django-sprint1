@@ -46,7 +46,7 @@ posts = [
 
 
 def index(request):
-    template = 'blog/index.html'
+    template = 'index.html'
     context = {'post_list': posts[::-1]}
     return render(request, template, context)
 
@@ -55,12 +55,12 @@ def post_detail(request, id):
     post = next((item for item in posts if item['id'] == id), None)
     if post is None:
         raise Http404('Пост не найден')
-    template = 'blog/detail.html'
+    template = 'detail.html'
     context = {'post': post}
     return render(request, template, context)
 
 
 def category_posts(request, category_slug):
-    template = 'blog/category.html'
+    template = 'category.html'
     context = {'category_slug': category_slug}
     return render(request, template, context)
